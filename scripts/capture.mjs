@@ -3,13 +3,15 @@ import { mkdir, mkdtemp, rm, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
 const sites = [
+  ['blooms', 'https://bloomsflower.in/'],
   ['rana-real-estate', 'https://ranarealestate.net/'],
   ['areeba-fashion', 'https://areebafashion.com/'],
   ['jasfit', 'https://jasfit.pk/'],
   ['cma-coach-shala', 'https://cmacoachshala.com/'],
   ['gori-murti-kala-kendra', 'https://goriharishmurti.in/'],
   ['atpl-medical', 'https://atplmedicalequipments.com/'],
-  ['aocc-india', 'https://www.aoccindia.org/'],
+  ['astro', 'https://astrogaurav.in/'],
+  ['vrind', 'https://vrindluxurycottage.com/'],
 ];
 const work = resolve('public/work');
 const tempRoot = resolve('tmp');
