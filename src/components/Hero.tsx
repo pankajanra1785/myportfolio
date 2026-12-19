@@ -1,0 +1,11 @@
+import { useEffect, useState } from 'react';
+import { content } from '../data/content';
+
+const delhiClock = () => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date());
+const letters = (word: string) => [...word].map((letter, index) => <span className="hero-letter" key={`${letter}-${index}`}>{letter}</span>);
+export function Hero() {
+  const { identity, labels } = content;
+  const [time, setTime] = useState(delhiClock);
+  useEffect(() => { const timer = window.setInterval(() => setTime(delhiClock()), 30000); return () => window.clearInterval(timer); }, []);
+  return <section className="hero shell" id="top" aria-labelledby="hero-title"><div className="hero-side-info ink hero-info"><span className="availability"><span />{labels.availability}</span><div className="delhi-clock"><span>{labels.delhiTime}</span><time>{time}</time></div></div><div className="hero-content ink"><p className="eyebrow hero-fade"><span className="marker"/> {labels.heroEyebrow}</p><h1 id="hero-title" aria-label={identity.name}><span className="line-mask" aria-hidden="true"><span className="hero-line">{letters(identity.givenName)}</span></span><span className="line-mask" aria-hidden="true"><span className="hero-line italic">{letters(`${identity.familyName}.`)}</span></span></h1><p className="hero-role hero-fade">{identity.role} <span aria-hidden="true"> / </span> {identity.city}</p><p className="hero-intro hero-fade">{identity.heroLine}</p><div className="hero-stats hero-fade">{content.heroStats.map(stat => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div><a className="resume-download hero-fade" href="./Pankaj_Upadhayay_Resume.pdf" download="Pankaj_Upadhayay_Resume.pdf">Download Resume <span aria-hidden="true">&#8595;</span></a></div><div className="hero-bottom ink hero-fade"><a href="#work" className="scroll-link">{labels.scroll} <span aria-hidden="true">↓</span></a><span>{labels.location}</span></div><div className="skills-marquee ink" aria-hidden="true"><div className="marquee-track">{[0,1].map(copy=><div className="marquee-group" key={copy}>{content.heroSkills.map(skill=><span key={skill}>{skill}<i>✳</i></span>)}</div>)}</div></div></section>;
+}

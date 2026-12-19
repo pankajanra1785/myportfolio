@@ -1,0 +1,139 @@
+﻿.portfolio {background:#080e20;color:#fff5e7;--peach:#ffb080}
+.portfolio .ink {color:#fff5e7;mix-blend-mode:normal}
+.portfolio .scene,.portfolio .scene-clock,.portfolio .hero-content:before,.portfolio .work:before {display:none}
+.portfolio .header:before {background:linear-gradient(#060b1eef,transparent)}
+.portfolio .header nav {font-size:14px}
+.portfolio .nav-contact {background:var(--peach);color:#101426;border-color:transparent}
+.portfolio .mark span,.portfolio .italic,.portfolio .eyebrow,.portfolio .project-number,.portfolio .marquee-group i {color:var(--peach)}
+.portfolio .hero {isolation:isolate;padding-block:135px 145px}
+.hero:before,.hero:after {content:"";position:absolute;inset:0 calc(50% - 50vw);pointer-events:none;z-index:-1}
+.hero:before {background:linear-gradient(0deg,#080e20 0%,transparent 24%),linear-gradient(90deg,#060b20ed, #080e20aa 35%,transparent 70%),url('./delhi.png') 70% center/cover}
+.hero:after {background:radial-gradient(circle at 75% 40%,#ff974a44,transparent 22%);mix-blend-mode:screen}
+.portfolio .hero h1 {font-size:clamp(72px,min(9.6vw,16vh),150px)}
+.portfolio .hero-intro,.portfolio .hero-stats,.portfolio .skills-marquee {background:transparent;padding-inline:0;margin-left:0}
+.portfolio .hero-intro {color:#dce0ef;font-size:16px;max-width:435px}
+.portfolio .hero-stats strong {color:var(--peach)}
+.portfolio .skills-marquee {border-color:#ffffff38;padding-block:14px;font-size:12px}
+.portfolio .availability {background:#09112899;border-color:#ffffff55}
+.portfolio .project-link {border-color:#ffffff40;transition:background .3s}
+.portfolio .project-link:hover {background:#ffffff09;color:var(--peach)}
+.portfolio .progress-fill {background:var(--peach)}
+@media(prefers-reduced-motion:no-preference){
+.hero:before {animation:panorama 26s ease-in-out infinite alternate}
+.hero:after {animation:sunset 5s ease-in-out infinite alternate}
+.availability>span {animation:beacon 2s infinite}
+@keyframes panorama {to{transform:scale(1.05)}}
+@keyframes sunset {from{opacity:.15}to{opacity:1}}
+@keyframes beacon {from{box-shadow:0 0 0 0 #64ffbc99}to{box-shadow:0 0 0 8px transparent}}
+}
+@media(max-width:767px){
+.portfolio .hero {padding-block:155px 265px}
+.portfolio .hero h1 {font-size:15vw}
+.portfolio .hero-intro {font-size:14px;max-width:330px}
+.portfolio .header nav {gap:15px;font-size:12px}
+.portfolio .hero:before {background:linear-gradient(#080e20 30%,#080e20aa 52%,transparent 72%,#080e20 98%),url('./delhi.png') 80% bottom/auto 63% no-repeat}
+.portfolio .skills-marquee {font-size:10px}
+}
+.portfolio .header:before {background:linear-gradient(#080e20 0%,#080e20ed 68%,transparent)}
+.city-sky {
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  perspective:900px; overflow:hidden; background:#080e20;
+}
+.city-plane,.moonlight,.stardust,.shade {position:absolute;inset:0}
+.city-plane {
+  background:url('./delhi.png') 70% center/cover;
+  transform:translate3d(0,calc(-2vh * var(--depth)),calc(76px * var(--depth))) rotateX(calc(2deg * var(--depth)));
+}
+.moonlight {background:url('./night.png') 70% center/cover;opacity:var(--night)}
+.stardust {
+  opacity:var(--night); transform-style:preserve-3d;
+  transform:translate3d(0,calc(-9vh * var(--depth)),calc(155px * var(--depth))) rotateZ(calc(4deg * var(--depth)));
+}
+.stardust i {
+  position:absolute;width:2px;height:2px;border-radius:50%;background:white;
+  box-shadow:0 0 6px 1px #96ceff; animation:glimmer 3s infinite alternate ease-in-out;
+}
+@keyframes glimmer {from{opacity:.18}to{opacity:1}}
+.shade {
+  background:linear-gradient(0deg,#080e20 0%,transparent 24%),linear-gradient(90deg,#060b20ed,#080e20aa 35%,transparent 70%);
+}
+.shade:after {
+  content:"";position:absolute;inset:0;opacity:var(--veil);
+  background:linear-gradient(90deg,#05091bd9 10%,#05091bbf 48%,#05091b38 85%),linear-gradient(transparent 45%,#05091b99 80%);
+}
+.portfolio:has(.city-sky) .hero:before,.portfolio:has(.city-sky) .hero:after {display:none}
+@media(max-width:767px){
+  .city-plane,.moonlight {background-position:80% bottom;background-size:auto 63%;background-repeat:no-repeat}
+  .shade {background:linear-gradient(#080e20 30%,#080e20aa 52%,transparent 72%,#080e20 98%)}
+  .shade:after {background:#05091b99}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .portfolio .project-link {transition:transform .45s ease,background .35s}
+  .portfolio .project-link:hover {transform:perspective(1100px) rotateY(-2deg) translateZ(12px);background:#101e39a8}
+}
+@media(prefers-reduced-motion:reduce){.stardust i{animation:none}}
+
+/* Match the exact crop of the sunset and moonlit background images. */
+.metro-art {
+  position:absolute;
+  width:max(100vw,177.6833vh);
+  aspect-ratio:1672/941;
+  top:50%;
+  left:70%;
+  transform:translate(-70%,-50%);
+  pointer-events:none;
+}
+.metro-train,.metro-slice {position:absolute;inset:0;background-size:100% 100%}
+.metro-train {
+  transform-origin:38.58% 77.68%;
+  transform:scale(var(--train-scale,1));
+}
+@media(max-width:767px) {
+  .metro-art {width:auto;height:63%;top:auto;bottom:0;left:80%;transform:translateX(-80%)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .metro-art {display:none}
+}
+
+/* A closer viaduct crosses below the original elevated metro. */
+.metro-train {mask-image:linear-gradient(90deg,transparent 55%,black 59%)}
+.metro-tail {transform:scale(calc(var(--train-scale,1) * .52))}
+.lower-track {
+  position:absolute;left:0;top:79%;width:100%;height:2.5%;
+  transform-origin:left center;transform:skewY(3.8deg);
+  background:linear-gradient(#827071 0 5%,#161527 6% 22%,#060c1b 23% 38%,#232033 40%,#070b18);
+  box-shadow:0 3px 8px #04081688;
+}
+.lower-track::before,.lower-track::after {
+  content:"";position:absolute;width:100%;left:0;
+}
+.lower-track::before {
+  top:100%;height:1000%;
+  background:repeating-linear-gradient(90deg,transparent 0 9%,#090d1b 9% 11%,#242032 11% 11.3%,transparent 11.3% 18%);
+}
+.lower-track::after {
+  bottom:100%;height:72%;
+  background:linear-gradient(#121422 8%,transparent 9% 49%,#121422 50% 58%,transparent 59%),
+    repeating-linear-gradient(90deg,#101324 0 .12%,transparent .12% 1.4%);
+}
+.return-metro {
+  position:absolute;bottom:81%;left:0;width:66.98565%;aspect-ratio:1120/90;
+  transform:translate3d(var(--return-x,0%),0,0);
+}
+.return-metro::before {
+  content:"";position:absolute;inset:0 -200% 0 0;
+  background:url('./scene/return-metro.svg') left center/33.333333% 100% repeat-x;
+}
+@media(prefers-reduced-motion:reduce) {
+  .crossing {display:none}
+}
+
+.resume-download {
+  display:inline-flex;align-items:center;gap:16px;margin-top:22px;
+  padding:0 20px;min-height:44px;border-radius:100px;
+  background:var(--peach);color:#101426;font-size:14px;font-weight:600;
+  text-decoration:none;
+}
+.resume-download span {font-size:19px;line-height:1}
+.resume-download:hover {background:#fff5e7}
+.resume-download:focus-visible {outline:2px solid #fff5e7;outline-offset:4px}

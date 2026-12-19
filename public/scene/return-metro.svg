@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 90">
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#a08a81"/><stop offset=".09" stop-color="#474358"/>
+      <stop offset=".26" stop-color="#252638"/><stop offset=".65" stop-color="#4c4550"/>
+      <stop offset="1" stop-color="#101326"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#ffe4ab"/><stop offset=".42" stop-color="#ffaa50"/><stop offset="1" stop-color="#a34c37"/>
+    </linearGradient>
+    <radialGradient id="beam"><stop stop-color="#ffcc7a" stop-opacity=".9"/><stop offset="1" stop-color="#ff813f" stop-opacity="0"/></radialGradient>
+    <g id="window">
+      <rect width="43" height="21" rx="3" fill="url(#glass)" stroke="#161423" stroke-width="3"/>
+      <path d="M3 3h37M21 2v18" stroke="#654040"/>
+      <path fill="#372333" d="M6 20v-5q4-4 8 0v5m14 0v-7q4-4 9 0v7"/>
+      <circle cx="10" cy="12" r="3" fill="#382435"/><circle cx="32" cy="10" r="3.5" fill="#382435"/>
+    </g>
+    <g id="door">
+      <rect width="32" height="49" rx="3" fill="#252436" stroke="#71606a"/>
+      <path d="M16 0v49" stroke="#0a1020"/>
+      <path d="M5 6h7v19H5zm15 0h7v19h-7z" fill="url(#glass)"/>
+    </g>
+    <g id="coach">
+      <path d="M0 70h297v9H0zM12 78h51v7H12zm204 0h57v7h-57z" fill="#080b19"/>
+      <path d="M0 72V21Q0 9 12 9h266q10 0 10 12v51Z" fill="url(#steel)" stroke="#111528" stroke-width="2"/>
+      <path d="M8 11h272M0 63h288" stroke="#db9870" opacity=".55"/>
+      <path d="M0 55h288" stroke="#932f33" stroke-width="6"/>
+      <path d="M25 9l7-5h58l7 5m90 0 7-5h53l7 5" fill="#262336"/>
+      <use href="#door" x="9" y="19"/><use href="#door" x="129" y="19"/><use href="#door" x="248" y="19"/>
+      <use href="#window" x="47" y="25"/><use href="#window" x="100" y="25" transform="translate(22 0) scale(.74 1)"/>
+      <use href="#window" x="168" y="25"/><use href="#window" x="216" y="25" transform="translate(80 0) scale(.62 1)"/>
+    </g>
+  </defs>
+  <use href="#coach" x="62"/><use href="#coach" x="356"/><use href="#coach" x="650"/>
+  <path d="M68 10H47Q24 10 14 35L6 62Q6 76 24 80h44" fill="url(#steel)" stroke="#101327" stroke-width="2"/>
+  <path d="M17 42 27 23q6-7 16-7h13l-6 28Z" fill="#0b1326" stroke="#94858b"/>
+  <path d="M24 37 31 24l13-4-9 17Z" fill="#52617a" opacity=".55"/>
+  <path d="M10 55h60" stroke="#a73a37" stroke-width="6"/>
+  <rect x="59" y="24" width="7" height="18" rx="2" fill="url(#glass)"/>
+  <ellipse cx="17" cy="61" rx="46" ry="27" fill="url(#beam)"/>
+  <rect x="10" y="59" width="15" height="4" rx="2" fill="#fff5cd"/>
+  <circle cx="936" cy="60" r="3" fill="#ff4732"/>
+</svg>

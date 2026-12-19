@@ -1,0 +1,6 @@
+import { content } from '../data/content';
+export function Footer() {
+  const { identity, labels } = content;
+  const links = [{ name: labels.email, url: `mailto:${identity.email}` }, { name: labels.linkedin, url: identity.linkedin }, { name: labels.github, url: identity.github }].filter(link => link.url);
+  return <footer className="footer shell ink" id="contact"><div className="footer-main"><div><p className="eyebrow">{labels.contactEyebrow}</p><h2 className="section-heading-reveal"><span className="line-mask"><span className="section-line">{labels.contactHeading}</span></span><span className="line-mask"><em className="section-line">{labels.contactAccent}</em></span></h2><p>{labels.contactText}</p><a className="email-link magnetic" href={`mailto:${identity.email}`}>{identity.email} <span aria-hidden="true">↗</span></a><div style={{ marginTop: 18 }}><a className="email-link" href={"tel:" + identity.phone.replace(/\s/g, "")}>{identity.phone}</a></div></div><div className="footer-nav"><h3>{labels.social}</h3>{links.map(link => <a key={link.name} href={link.url} {...(link.name !== labels.email ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{link.name} ↗</a>)}</div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {identity.name}</span><span>{labels.footer}</span><a href="#top">↑</a></div></footer>;
+}
